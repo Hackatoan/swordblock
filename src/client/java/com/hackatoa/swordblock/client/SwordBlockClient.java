@@ -11,6 +11,7 @@ import net.minecraft.tags.ItemTags;
 public class SwordBlockClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        SwordBlockConfig.load();
         // Unbound by default so existing behavior is unchanged; bind it in Controls to use it.
         KeyMapping toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.swordblock.toggle",
@@ -24,6 +25,7 @@ public class SwordBlockClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggleKey.consumeClick()) {
                 SwordBlockState.enabled = !SwordBlockState.enabled;
+                SwordBlockConfig.save();
                 if (client.player != null) {
                     client.player.sendOverlayMessage(Component.translatable(
                             SwordBlockState.enabled ? "message.swordblock.enabled" : "message.swordblock.disabled"));
@@ -31,6 +33,7 @@ public class SwordBlockClient implements ClientModInitializer {
             }
             while (shieldKey.consumeClick()) {
                 SwordBlockState.hideShields = !SwordBlockState.hideShields;
+                SwordBlockConfig.save();
                 if (client.player != null) {
                     client.player.sendOverlayMessage(Component.translatable(
                             SwordBlockState.hideShields ? "message.swordblock.shields_hidden" : "message.swordblock.shields_shown"));
